@@ -65,30 +65,6 @@ stops the load and the status turns orange or red.
 - `Info.plist` and `osHeat.entitlements` hold the bundle configuration for the
   sandboxed Mac App Store build.
 
-## Version
-
-`VERSION` holds the version, and `CFBundleShortVersionString` in `Info.plist`
-must match it. Each release carries the tag `v<version>`.
-
-## Release
-
-Run `publish/osHeat.sh` from the repository root. The script publishes the
-public source snapshot at `apps/osHeat/_dist` to the standalone osHeat
-repository and pushes the `v<version>` tag. Then it creates a release for
-that tag on the forge that hosts the remote (Gitea or GitHub) and attaches
-the signed installer that bazel builds from `//apps/osHeat:pkg` with
-`--config=distribution`. That build needs the Developer ID keys in the
-keychain. The script also notarizes the package with Apple and staples the
-ticket, so downloads from the release page open without a Gatekeeper
-warning. The profile comes from the keychain and defaults to `osHeat`;
-override it with `NOTARY_PROFILE`, or set it empty to publish an
-un-notarized package on purpose. An un-notarized package is uploaded with a
-warning, and macOS blocks it after download.
-`--dry-run` previews the whole run, and `--no-release` publishes
-the source without touching the release. The App Store upload is a separate
-path: `apps/osHeat/scripts/publish.sh` builds `//apps/osHeat:pkg` with
-`--config=appstore` and uploads it with `xcrun altool`.
-
 ## App Store listing
 
 The current metadata submitted to App Store Connect. Keep this section in
@@ -113,6 +89,7 @@ Built for developers, students, and professionals who refuse to let the
 elements dictate their productivity.
 
 Key Features:
+
 - Rapid Comfort: go from "frozen" to "ready to work" with a controlled CPU
   load.
 - Smart Thermal Regulation: osHeat only heats when macOS reports a nominal
