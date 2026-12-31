@@ -97,6 +97,9 @@ struct MainWindowView: View {
                             Text("Active: \(stateManager.remainingSeconds)s remaining")
                                 .foregroundColor(.secondary)
                         }
+                    } else if heatingBlocked {
+                        Text("Heating disabled due to elevated thermal state.")
+                            .foregroundColor(statusColor)
                     } else {
                         Text("Ready to start heating.")
                             .foregroundColor(.secondary)
@@ -109,7 +112,10 @@ struct MainWindowView: View {
                             .frame(minWidth: 100)
                     }
                     .keyboardShortcut(.defaultAction)
-                    .disabled(!stateManager.isNominal && !stateManager.heatingActive)
+                    .disabled(heatingBlocked)
+                    // .disabled already dims the label; the extra opacity makes
+                    // the blocked state obvious on light and dark appearances.
+                    .opacity(heatingBlocked ? 0.4 : 1)
                 }
                 
                 Divider()
@@ -129,7 +135,7 @@ struct MainWindowView: View {
                     }
                     .pickerStyle(.segmented)
                     .frame(maxWidth: 300)
-                    .disabled(stateManager.heatingActive)
+                    .disabled(stateManager.heatingActive || !stateManager.isNominal)
                 }
                 
                 // Duration Selection Picker
@@ -152,7 +158,7 @@ struct MainWindowView: View {
                     }
                     .pickerStyle(.segmented)
                     .frame(maxWidth: 280)
-                    .disabled(stateManager.heatingActive)
+                    .disabled(stateManager.heatingActive || !stateManager.isNominal)
                 }
 
                 Divider()
@@ -172,6 +178,13 @@ struct MainWindowView: View {
             .frame(width: 500)
     }
     
+    /// True when heating cannot start because macOS reports a thermal state
+    /// above nominal. Heating already stops itself when the state rises, so
+    /// the active case never counts as blocked.
+    private var heatingBlocked: Bool {
+        !stateManager.isNominal && !stateManager.heatingActive
+    }
+
     private var statusColor: Color {
         if !stateManager.isNominal {
             return stateManager.thermalState == .fair ? .orange : .red
