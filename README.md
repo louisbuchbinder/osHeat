@@ -107,6 +107,11 @@ Silicon.
 
 laptop heater, cold hands, cpu warmer, thermal test, frigid weather
 
+## Privacy
+
+osHeat collects no personal data and has no network access. See
+[PRIVACY.md](PRIVACY.md).
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
