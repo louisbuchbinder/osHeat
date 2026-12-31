@@ -3,6 +3,8 @@
 > My hands are FREEZING! A frigid MacBook kills your vibe.
 > osHeat: the intelligent utility that warms your laptop's chassis.
 
+![App Preview](assets/app-preview.gif)
+
 osHeat is the thermal comfort utility for MacBook. A laptop that sat in a cold
 car or a drafty room has ice-cold aluminum, so the palm rests are unusable and
 your productivity is over. Instead of waiting for the chassis to warm up on
